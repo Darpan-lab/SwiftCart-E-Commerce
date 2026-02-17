@@ -1595,6 +1595,9 @@
   .m-0 {
     margin: calc(var(--spacing) * 0);
   }
+  .m-3 {
+    margin: calc(var(--spacing) * 3);
+  }
   .m-auto {
     margin: auto;
   }
@@ -2077,8 +2080,14 @@
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
+  .gap-10 {
+    gap: calc(var(--spacing) * 10);
+  }
   .gap-12 {
     gap: calc(var(--spacing) * 12);
+  }
+  .gap-14 {
+    gap: calc(var(--spacing) * 14);
   }
   .gap-18 {
     gap: calc(var(--spacing) * 18);
@@ -2554,6 +2563,11 @@
       bottom: calc(var(--spacing) * 52);
     }
   }
+  .lg\:mx-26 {
+    @media (width >= 64rem) {
+      margin-inline: calc(var(--spacing) * 26);
+    }
+  }
   .lg\:mx-28 {
     @media (width >= 64rem) {
       margin-inline: calc(var(--spacing) * 28);
@@ -2619,6 +2633,11 @@
       height: calc(var(--spacing) * 120);
     }
   }
+  .lg\:grid-cols-2 {
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .lg\:grid-cols-3 {
     @media (width >= 64rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2627,6 +2646,11 @@
   .lg\:flex-row {
     @media (width >= 64rem) {
       flex-direction: row;
+    }
+  }
+  .lg\:gap-5 {
+    @media (width >= 64rem) {
+      gap: calc(var(--spacing) * 5);
     }
   }
   .lg\:gap-6 {

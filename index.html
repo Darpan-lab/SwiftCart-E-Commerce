@@ -125,7 +125,7 @@
 <!-- products section -->
 <div class="mb-20">
     <h1 class="text-4xl font-bold mb-10 text-center">Our Products</h1>
-    <div class="flex gap-5 justify-center mb-15">
+    <div class="flex flex-col lg:flex-row gap-5 justify-center mb-15">
         <div id="btn-all-products" class="cat-btn-grp btn btn-primary border-0 text-[#676b74] hover:text-[#4F39F6] rounded-2xl p-4">All</div>
         <div id="electronics" class="cat-btn-grp btn btn-primary border-0 text-[#676b74] hover:text-[#4F39F6] rounded-2xl p-4">Electronics</div>
         <div id="jewelery" class="cat-btn-grp btn btn-primary border-0 text-[#676b74] hover:text-[#4F39F6] rounded-2xl p-4">Jewelery</div>
@@ -160,17 +160,17 @@
 <!-- footer -->
 
 <footer class="bg-[#1E2939] text-gray-400 py-12 px-6">
-    <div class="mx-26">
-        <div class="flex justify-between">
+    <div class="mx-6 lg:mx-26">
+        <div class="flex flex-col lg:flex-row gap-14 justify-between">
     <div class="">
-      <h3 class="text-[#604cf6] text-2xl font-bold">SwiftCart</h3>
+      <h3 class="text-[#604cf6] text-2xl font-bold mb-3">SwiftCart</h3>
       <p class="text-sm">
         Your one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.
       </p>
     </div>
 
     <div class="">
-      <h3 class="text-white font-semibold text-sm">QUICK LINKS</h3>
+      <h3 class="text-white font-semibold text-sm mb-3">QUICK LINKS</h3>
       <ul class="text-sm">
         <li><a href="#" class="hover:text-white transition">Home</a></li>
         <li><a href="#" class="hover:text-white transition">Products</a></li>
@@ -180,7 +180,7 @@
     </div>
 
     <div class="">
-      <h3 class="text-white font-semibold text-sm">SUPPORT</h3>
+      <h3 class="text-white font-semibold text-sm mb-3">SUPPORT</h3>
       <ul class=" text-sm">
         <li><a href="#" class="hover:text-white">FAQ</a></li>
         <li><a href="#" class="hover:text-white">Shipping</a></li>
@@ -190,16 +190,16 @@
     </div>
 
     <div class="">
-      <h3 class="text-white font-semibold uppercase text-sm">Subscribe to our newsletter</h3>
-      <p class="text-sm">The latest news, articles, and resources, sent to your inbox weekly.</p>
-      <div class="flex gap-2">
+      <h3 class="mb-3 text-white font-semibold uppercase text-sm">Subscribe to our newsletter</h3>
+      <p class="mb-3 text-sm">The latest news, articles, and resources, sent to your inbox weekly.</p>
+      <div class="flex gap-2 mb-3">
         <input type="email" placeholder="Enter your email" class="bg-white text-gray-900 px-4 py-2 rounded-md focus:outline-none w-full"/>
         <button class="bg-[#4b43e7] hover:bg-[#463ace] text-white px-6 py-2 rounded-md font-medium">Subscribe</button>
       </div>
     </div>
   </div>
 
-  <div>
+  <div class="flex flex-col lg:flex-row justify-between gap-3">
     <p>© 2025 SwiftCart, Inc. All rights reserved.</p>
     <div>
         <i class="fa-brands fa-facebook"></i>
