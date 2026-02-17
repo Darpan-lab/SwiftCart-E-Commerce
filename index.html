@@ -4,10 +4,199 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="./src/output.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/ce632679cd.js" crossorigin="anonymous"></script>
 </head>
-<body>
-  <h1 class="text-6xl font-bold underline">
-    Hello world!
-  </h1>
+<body class="bg-[#F9FAFB]">
+<!-- navbar -->
+  <div class="navbar bg-base-100 shadow-sm flex items-center justify-between"> 
+  <div class="ml-28">
+    <a class="text-xl text-[#4F39F6] font-bold m-0">SwiftCart</a>
+  </div>
+  <div class="flex gap-3 justify-center items-center text-[#676b74]">
+    <p class="btn btn-ghost hover:border-none border-none hover:text-[#4F39F6]">Home</p>
+    <p class="btn btn-ghost hover:border-none border-none hover:text-[#4F39F6]">Products</p>
+    <p class="btn btn-ghost hover:border-none border-none hover:text-[#4F39F6]">About</p>
+    <p class="btn btn-ghost hover:border-none border-none hover:text-[#4F39F6]">Contact</p>
+  </div>
+  <div class="mr-28">
+    <div class="dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+        <div class="indicator">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /> </svg>
+          <span class="badge badge-sm indicator-item">9</span>
+        </div>
+      </div>
+      <div
+        tabindex="0"
+        class="card card-compact dropdown-content bg-base-100 z-1 mt-3 w-52 shadow">
+        <div class="card-body">
+          <span class="text-lg font-bold">8 Items</span>
+          <span class="text-info">Subtotal: $999</span>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-block">View cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- hero section -->
+<div class="bg-size-[auto_170%] h-120 bg-no-repeat bg-center bg-[url('/assets/banner-image.png')]">
+    <div class="bg-linear-to-r from-gray-900 w-full h-120 flex items-center">
+        <div class="flex flex-col items-start text-white ml-30 gap-4">
+            <div class="text-5xl font-bold">Best Collection For You</div>
+            <p class="text-[#d5d5d5] text-base">Discover the latest trends in fashion, electronics, and more. Shop with<br> confidence and style at SwiftCart.</p>
+            <div class="btn btn-primary bg-[#4F39F6] border-none rounded-md">Shop Now</div>
+        </div> 
+    </div>
+</div>
+
+<!-- Why choose us -->
+
+<div class="mx-30 mt-15">
+    <div class="flex flex-col items-center gap-3">
+        <h1 class="text-3xl font-bold ">Why Choose US</h1>
+        <p class="text-base text-[#676b74]">We provide the best shopping experience with top-notch services.</p>
+    </div>
+    <div class="my-25">
+        <div class="flex items-center gap-6">
+        <div class="p-7 bg-white rounded-2xl relative">
+            <div class="absolute bottom-52">
+                <img src="./assets/fast-delivery.png" alt="">
+            </div>
+            <div class="my-4">
+                <h3 class="mb-5 text-xl">Fast Delivery</h3>
+                <p class="text-[#676b74]">Get your orders delivered to your doorstep quickly and efficiently.</p>
+            </div>
+        </div>
+
+        <div class="p-7 bg-white rounded-2xl relative">
+            <div class="absolute bottom-52">
+                <img src="./assets/customer-service.png" alt="">
+            </div>
+            <div class="my-7">
+                <h3 class="mb-5 text-xl">24/7 Support</h3>
+                <p class="text-[#676b74]">Our support team is available around the clock to assist you.</p>
+            </div>
+        </div>
+
+        <div class="p-7 bg-white rounded-2xl relative">
+            <div class="absolute bottom-52">
+                <img src="./assets/secure-payment.png" alt="">
+            </div>
+            <div class="my-4">
+                <h3 class="mb-5 text-xl">Secure Payment</h3>
+                <p class="text-[#676b74]">Experience safe and secure transactions with our encrypted payment systems.</p>
+            </div>
+        </div>
+
+        <div class="p-7 bg-white rounded-2xl relative">
+            <div class="absolute bottom-52">
+                <img src="./assets/return.png" alt="">
+            </div>
+            <div class="my-4">
+                <h3 class="mb-5 text-xl">Easy Returns</h3>
+                <p class="text-[#676b74]">Not satisfied? Return your products easily within 30 days.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<!-- products section -->
+<div>
+    <div>
+        <div id="btn-all-products" class="btn btn-primary">All</div>
+        <!-- Open the modal using ID.showModal() method -->
+<dialog id="my_modal" class="modal">
+  <div class="modal-box bg-white">
+    <h3 id="modal-title" class="text-lg font-bold"></h3>
+    <p id="modal-desciption" class="py-4"></p>
+    <p>Price: <span id="modal-price"></span></p>
+    <p>Rating: <span id="modal-rating"></span></p>
+    <div class="flex gap-4 mt-5">
+        <div class="btn btn-primary">Buy Now</div>
+        <div class="btn btn-primary">Add to Cart</div>
+    </div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+    </div>
+    <div id="products-container" class="grid grid-cols-3 gap-3"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- footer -->
+
+<footer class="bg-[#1E2939] text-gray-400 py-12 px-6">
+    <div class="mx-26">
+        <div class="flex justify-between">
+    <div class="">
+      <h3 class="text-[#604cf6] text-2xl font-bold">SwiftCart</h3>
+      <p class="text-sm">
+        Your one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.
+      </p>
+    </div>
+
+    <div class="">
+      <h3 class="text-white font-semibold text-sm">QUICK LINKS</h3>
+      <ul class="text-sm">
+        <li><a href="#" class="hover:text-white transition">Home</a></li>
+        <li><a href="#" class="hover:text-white transition">Products</a></li>
+        <li><a href="#" class="hover:text-white transition">About</a></li>
+        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="">
+      <h3 class="text-white font-semibold text-sm">SUPPORT</h3>
+      <ul class=" text-sm">
+        <li><a href="#" class="hover:text-white">FAQ</a></li>
+        <li><a href="#" class="hover:text-white">Shipping</a></li>
+        <li><a href="#" class="hover:text-white">Returns</a></li>
+        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="">
+      <h3 class="text-white font-semibold uppercase text-sm">Subscribe to our newsletter</h3>
+      <p class="text-sm">The latest news, articles, and resources, sent to your inbox weekly.</p>
+      <div class="flex gap-2">
+        <input type="email" placeholder="Enter your email" class="bg-white text-gray-900 px-4 py-2 rounded-md focus:outline-none w-full"/>
+        <button class="bg-[#4b43e7] hover:bg-[#463ace] text-white px-6 py-2 rounded-md font-medium">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p>© 2025 SwiftCart, Inc. All rights reserved.</p>
+    <div>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin"></i>
+        <i class="fa-solid fa-envelope"></i>
+    </div>
+  </div>
+</div>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
