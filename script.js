@@ -1,4 +1,6 @@
 const productsContainer = document.getElementById('products-container');
+const trendingContainer = document.getElementById('trending-container');
+
 
 async function getAllProducts(){
     const res = await fetch('https://fakestoreapi.com/products');
@@ -17,7 +19,6 @@ async function getProductsById(id){
     const data = await res.json();
     return data;
 }
-
 
 
 function htmlCard(id, title, price, category, image, rate, count, description){
@@ -69,7 +70,6 @@ document.getElementById('btn-all-products').addEventListener('click', () =>{
     })
 })
 
-//**const btnGroup = document.querySelector('.btn-group')**//
 
 document.addEventListener('click', (event) => {
     const btnId = event.target.closest('.btn-group').id;
@@ -82,4 +82,35 @@ document.addEventListener('click', (event) => {
     my_modal.showModal();
 })
 
+
+document.addEventListener('click', (event) => {
+    productsContainer.innerText = "";
+    const btnCat= event.target.closest('.cat-btn-grp').id;
+    getAllProducts().then(products =>{
+        const filteredProducts = products.filter(product => product.category === btnCat);
+        filteredProducts.forEach(product => {
+            const card = htmlCard(product.id, product.title, product.price, product.category, product.image, product.rating.rate, product.rating.count, product.description);
+            productsContainer.insertAdjacentHTML('beforeend', card);
+        });
+    });
+
+})
+
+
+function findTopRating(){
+
+}
+
+function trending(){
+    trendingContainer.innerText = "";
+    getAllProducts().then(products =>{
+        const topThree = products.sort((x, y) => y.rating.rate - x.rating.rate).slice(0, 3);
+        topThree.forEach(product => {
+            const card = htmlCard(product.id, product.title, product.price, product.category, product.image, product.rating.rate, product.rating.count, product.description);
+            trendingContainer.insertAdjacentHTML('beforeend', card);
+        });
+    });
+}
+
+trending();
 
